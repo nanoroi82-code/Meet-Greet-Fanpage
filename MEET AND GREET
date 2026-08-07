@@ -1,315 +1,228 @@
-/* ===========================================
-   Meet & Greet Fanpage
-   app.js
-=========================================== */
+<!-- ========================= -->
+<!-- Investment Section -->
+<!-- ========================= -->
 
-document.addEventListener("DOMContentLoaded", () => {
+<section class="investment-section" id="investment">
 
-    /* Scroll to Top */
+    <div class="section-title">
+        <h2>Investment Opportunities</h2>
+        <p>Build your future through innovative investments.</p>
+    </div>
 
-    const scrollBtn = document.getElementById("scrollTop");
+    <div class="cards">
 
-    window.addEventListener("scroll", () => {
+        <div class="card">
+            <i class="fa-solid fa-chart-line"></i>
 
-        if(window.scrollY > 250){
+            <h3>IPO Investment</h3>
 
-            scrollBtn.style.display="block";
+            <p>
+                Discover upcoming IPO opportunities from leading technology companies.
+            </p>
 
-        }else{
+            <button class="primary-btn">
+                Invest Now
+            </button>
 
-            scrollBtn.style.display="none";
+        </div>
 
-        }
+        <div class="card">
 
-    });
+            <i class="fa-brands fa-bitcoin"></i>
 
-    if(scrollBtn){
+            <h3>Bitcoin Portfolio</h3>
 
-        scrollBtn.addEventListener("click",()=>{
+            <p>
+                Deposit Bitcoin and monitor your portfolio performance in real time.
+            </p>
 
-            window.scrollTo({
+            <button class="primary-btn">
+                View Wallet
+            </button>
 
-                top:0,
+        </div>
 
-                behavior:"smooth"
+        <div class="card">
 
-            });
+            <i class="fa-solid fa-coins"></i>
 
-        });
+            <h3>Crypto Portfolio</h3>
 
-    }
+            <p>
+                Manage multiple cryptocurrencies from one secure dashboard.
+            </p>
 
-    /* Copy Bitcoin Wallet */
+            <button class="primary-btn">
+                Open Dashboard
+            </button>
 
-    const walletButton=document.getElementById("copyWallet");
+        </div>
 
-    if(walletButton){
+    </div>
 
-        walletButton.addEventListener("click",()=>{
+</section>
 
-            const wallet=
 
-            "16qgSJqhtiRQdSUCYPQhCxMKok9WD5VNxJ";
+<!-- ========================= -->
+<!-- Donation Section -->
+<!-- ========================= -->
 
-            navigator.clipboard.writeText(wallet);
+<section class="donation-section" id="donation">
 
-            walletButton.innerHTML="Copied ✓";
+<div class="section-title">
 
-            setTimeout(()=>{
+<h2>Support Meet & Greet Fanpage</h2>
 
-                walletButton.innerHTML="Copy Wallet";
+<p>
+Every contribution helps improve the community.
+</p>
 
-            },2000);
+</div>
 
-        });
+<div class="donation-card">
 
-    }
+<h3>Bitcoin Donation</h3>
 
-    /* Animated Counter */
+<img src="assets/img/btc-qr.png" class="qr-code">
 
-    const counters=document.querySelectorAll(".counter");
+<h4>
 
-    counters.forEach(counter=>{
+Wallet Address
 
-        let value=0;
+</h4>
 
-        const target=parseInt(counter.dataset.target);
+<p class="wallet">
 
-        const speed=target/120;
-
-        function update(){
-
-            value+=speed;
-
-            if(value<target){
-
-                counter.innerHTML=Math.floor(value);
-
-                requestAnimationFrame(update);
-
-            }else{
-
-                counter.innerHTML=target.toLocaleString();
-
-            }
-
-        }
-
-        update();
-
-    });
-
-});
-/* ===========================================
-   Fade Animation
-=========================================== */
-
-const observer=new IntersectionObserver(entries=>{
-
-entries.forEach(entry=>{
-
-if(entry.isIntersecting){
-
-entry.target.classList.add("fade-up");
-
-}
-
-});
-
-});
-
-document.querySelectorAll("section").forEach(sec=>{
-
-observer.observe(sec);
-
-});/* ===========================================
-   Theme Glow
-=========================================== */
-
-document.addEventListener("mousemove",(e)=>{
-
-document.body.style.backgroundPosition=
-
-`${e.clientX/70}px ${e.clientY/70}px`;
-
-});/* ===========================================
-   Notifications Demo
-=========================================== */
-
-function notify(message){
-
-const note=document.createElement("div");
-
-note.className="notification";
-
-note.innerHTML=message;
-
-document.body.appendChild(note);
-
-setTimeout(()=>{
-
-note.style.opacity="1";
-<!DOCTYPE html>
-<html lang="en">
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Login | Meet & Greet Fanpage</title>
-
-<link rel="stylesheet"
-href="assets/css/style.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
-
-</head>
-
-<body>
-
-<div class="auth-container">
-
-<div class="auth-card">
-
-<h2>
-
-Meet & Greet Fanpage
-
-</h2>
-
-<p style="text-align:center;margin-bottom:30px;color:#bbb;">
-
-Sign in to your account
+16qgSJqhtiRQdSUCYPQhCxMKok9WD5VNxJ
 
 </p>
 
-<form id="loginForm">
+<a href="bitcoin:16qgSJqhtiRQdSUCYPQhCxMKok9WD5VNxJ">
 
-<input
-type="email"
-placeholder="Email Address"
-required>
+<button class="bitcoin-btn">
 
-<input
-type="password"
-placeholder="Password"
-required>
-
-<button
-class="primary-btn"
-type="submit">
-
-Login
+Donate Bitcoin
 
 </button>
-
-</form>
-
-<div style="margin:30px 0;text-align:center;color:#777;">
-
-OR
-
-</div>
-
-<button class="secondary-btn"
-style="width:100%;margin-bottom:15px;">
-
-<i class="fab fa-google"></i>
-
-Continue with Google
-
-</button>
-
-<button class="secondary-btn"
-style="width:100%;margin-bottom:15px;">
-
-<i class="fab fa-apple"></i>
-
-Continue with Apple
-
-</button>
-
-<button class="secondary-btn"
-style="width:100%;margin-bottom:15px;">
-
-<i class="fab fa-x-twitter"></i>
-
-Continue with X
-
-</button>
-
-<button class="secondary-btn"
-style="width:100%;margin-bottom:15px;">
-
-<i class="fab fa-github"></i>
-
-Continue with GitHub
-
-</button>
-
-<button class="secondary-btn"
-style="width:100%;">
-
-<i class="fa-solid fa-wallet"></i>
-
-Continue with Crypto Wallet
-
-</button>
-
-<div style="margin-top:30px;text-align:center;">
-
-<a href="#"
-style="color:#f7931a;">
-
-Forgot Password?
 
 </a>
 
 </div>
 
-<div style="margin-top:20px;text-align:center;">
+</section>
 
-Don't have an account?
 
-<a href="register.html"
-style="color:#f7931a;">
+<!-- ========================= -->
+<!-- Live Market -->
+<!-- ========================= -->
 
-Register
+<section class="market-section">
+
+<h2>
+
+Live Market
+
+</h2>
+
+<div class="market-grid">
+
+<div class="market-card">
+
+<h3>
+
+Bitcoin
+
+</h3>
+
+<h1 id="btc-price">
+
+Loading...
+
+</h1>
+
+<p>
+
+BTC/USD
+
+</p>
+
+</div>
+
+<div class="market-card">
+
+<h3>
+
+Tesla
+
+</h3>
+
+<h1 id="tesla-price">
+
+Loading...
+
+</h1>
+
+<p>
+
+NASDAQ: TSLA
+
+</p>
+
+</div>
+
+<div class="market-card">
+
+<h3>
+
+SpaceX IPO
+
+</h3>
+
+<h1>
+
+Coming Soon
+
+</h1>
+
+<p>
+
+Private Company
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- MoonPay -->
+<!-- ========================= -->
+
+<section class="moonpay">
+
+<h2>
+
+Deposit Crypto
+
+</h2>
+
+<p>
+
+Purchase cryptocurrency securely using MoonPay.
+
+</p>
+
+<a href="https://www.moonpay.com/" target="_blank">
+
+<button class="moonpay-btn">
+
+Deposit via MoonPay
+
+</button>
 
 </a>
 
-</div>
-
-</div>
-
-</div>
-
-<script src="assets/js/app.js"></script>
-
-</body>
-
-</html>
-},100);
-
-setTimeout(()=>{
-
-note.style.opacity="0";
-
-setTimeout(()=>{
-
-note.remove();
-
-},500);
-
-},3500);
-
-}
-
-setTimeout(()=>{
-
-notify("Welcome to Meet & Greet Fanpage");
-
-},1500);
+</section>
