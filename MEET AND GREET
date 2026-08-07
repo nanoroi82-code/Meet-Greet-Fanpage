@@ -1,0 +1,315 @@
+/* ===========================================
+   Meet & Greet Fanpage
+   app.js
+=========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* Scroll to Top */
+
+    const scrollBtn = document.getElementById("scrollTop");
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 250){
+
+            scrollBtn.style.display="block";
+
+        }else{
+
+            scrollBtn.style.display="none";
+
+        }
+
+    });
+
+    if(scrollBtn){
+
+        scrollBtn.addEventListener("click",()=>{
+
+            window.scrollTo({
+
+                top:0,
+
+                behavior:"smooth"
+
+            });
+
+        });
+
+    }
+
+    /* Copy Bitcoin Wallet */
+
+    const walletButton=document.getElementById("copyWallet");
+
+    if(walletButton){
+
+        walletButton.addEventListener("click",()=>{
+
+            const wallet=
+
+            "16qgSJqhtiRQdSUCYPQhCxMKok9WD5VNxJ";
+
+            navigator.clipboard.writeText(wallet);
+
+            walletButton.innerHTML="Copied ✓";
+
+            setTimeout(()=>{
+
+                walletButton.innerHTML="Copy Wallet";
+
+            },2000);
+
+        });
+
+    }
+
+    /* Animated Counter */
+
+    const counters=document.querySelectorAll(".counter");
+
+    counters.forEach(counter=>{
+
+        let value=0;
+
+        const target=parseInt(counter.dataset.target);
+
+        const speed=target/120;
+
+        function update(){
+
+            value+=speed;
+
+            if(value<target){
+
+                counter.innerHTML=Math.floor(value);
+
+                requestAnimationFrame(update);
+
+            }else{
+
+                counter.innerHTML=target.toLocaleString();
+
+            }
+
+        }
+
+        update();
+
+    });
+
+});
+/* ===========================================
+   Fade Animation
+=========================================== */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("fade-up");
+
+}
+
+});
+
+});
+
+document.querySelectorAll("section").forEach(sec=>{
+
+observer.observe(sec);
+
+});/* ===========================================
+   Theme Glow
+=========================================== */
+
+document.addEventListener("mousemove",(e)=>{
+
+document.body.style.backgroundPosition=
+
+`${e.clientX/70}px ${e.clientY/70}px`;
+
+});/* ===========================================
+   Notifications Demo
+=========================================== */
+
+function notify(message){
+
+const note=document.createElement("div");
+
+note.className="notification";
+
+note.innerHTML=message;
+
+document.body.appendChild(note);
+
+setTimeout(()=>{
+
+note.style.opacity="1";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Login | Meet & Greet Fanpage</title>
+
+<link rel="stylesheet"
+href="assets/css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="auth-container">
+
+<div class="auth-card">
+
+<h2>
+
+Meet & Greet Fanpage
+
+</h2>
+
+<p style="text-align:center;margin-bottom:30px;color:#bbb;">
+
+Sign in to your account
+
+</p>
+
+<form id="loginForm">
+
+<input
+type="email"
+placeholder="Email Address"
+required>
+
+<input
+type="password"
+placeholder="Password"
+required>
+
+<button
+class="primary-btn"
+type="submit">
+
+Login
+
+</button>
+
+</form>
+
+<div style="margin:30px 0;text-align:center;color:#777;">
+
+OR
+
+</div>
+
+<button class="secondary-btn"
+style="width:100%;margin-bottom:15px;">
+
+<i class="fab fa-google"></i>
+
+Continue with Google
+
+</button>
+
+<button class="secondary-btn"
+style="width:100%;margin-bottom:15px;">
+
+<i class="fab fa-apple"></i>
+
+Continue with Apple
+
+</button>
+
+<button class="secondary-btn"
+style="width:100%;margin-bottom:15px;">
+
+<i class="fab fa-x-twitter"></i>
+
+Continue with X
+
+</button>
+
+<button class="secondary-btn"
+style="width:100%;margin-bottom:15px;">
+
+<i class="fab fa-github"></i>
+
+Continue with GitHub
+
+</button>
+
+<button class="secondary-btn"
+style="width:100%;">
+
+<i class="fa-solid fa-wallet"></i>
+
+Continue with Crypto Wallet
+
+</button>
+
+<div style="margin-top:30px;text-align:center;">
+
+<a href="#"
+style="color:#f7931a;">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+<div style="margin-top:20px;text-align:center;">
+
+Don't have an account?
+
+<a href="register.html"
+style="color:#f7931a;">
+
+Register
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+
+</body>
+
+</html>
+},100);
+
+setTimeout(()=>{
+
+note.style.opacity="0";
+
+setTimeout(()=>{
+
+note.remove();
+
+},500);
+
+},3500);
+
+}
+
+setTimeout(()=>{
+
+notify("Welcome to Meet & Greet Fanpage");
+
+},1500);
